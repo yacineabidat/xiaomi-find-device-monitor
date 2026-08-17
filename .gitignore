@@ -1,0 +1,21 @@
+# Xiaomi authentication and local configuration
+xiaomi_state.json
+xiaomi_state*.json
+.env
+
+# Sensitive/temporary monitoring output
+*.png
+screenshots/
+monitor_state.json
+monitor_state.json.tmp
+
+# Python
+env/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Playwright
+playwright-report/
+test-results/
