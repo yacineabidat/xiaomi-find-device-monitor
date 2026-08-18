@@ -609,8 +609,20 @@ def run_check(config: Config) -> int:
     )
     save_state(config.state_path, next_state)
 
-    if config.send_test_notification and status in {NOT_LOCATED, LOCATED}:
-        notifier.notify(config.working_message)
+    if config.send_test_notification:
+        if status == UNKNOWN:
+            test_message = (
+                "Xiaomi monitor test reached Telegram, but the Xiaomi page result was "
+                "UNKNOWN. Review the attached private screenshot to refine the selectors."
+            )
+            notifier.notify(test_message, screenshot)
+        elif status == LOGIN_REQUIRED:
+            notifier.notify(
+                "Xiaomi monitor test reached Telegram, but Xiaomi requires manual login. "
+                "Regenerate xiaomi_state.json and update XIAOMI_SESSION_B64."
+            )
+        else:
+            notifier.notify(config.working_message)
 
     if screenshot:
         try:
