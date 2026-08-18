@@ -51,6 +51,8 @@ DEFAULT_LOGIN_PHRASES = (
     "Verification code",
     "Sign in",
     "Se connecter au compte Xiaomi",
+    "Se connecter avec Compte Xiaomi",
+    "Se connecter avec un compte Xiaomi",
     "Vérifiez votre identité",
     "Vérification de sécurité",
 )

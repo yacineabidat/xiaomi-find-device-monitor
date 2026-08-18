@@ -31,6 +31,14 @@ class XiaomiClassifierTests(unittest.TestCase):
             LOGIN_REQUIRED,
         )
 
+    def test_french_xiaomi_login_button(self) -> None:
+        self.assertEqual(
+            classify_xiaomi_state(
+                "Se connecter avec Compte Xiaomi", "https://i.mi.com/"
+            ),
+            LOGIN_REQUIRED,
+        )
+
     def test_unrelated_page(self) -> None:
         self.assertEqual(
             classify_xiaomi_state("Cloud home", "https://i.mi.com/"), UNKNOWN
